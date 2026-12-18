@@ -1,12 +1,11 @@
 import {Buffer} from 'node:buffer';
 import fs from 'node:fs';
-import {fileURLToPath} from 'node:url';
 import {test} from 'supertape';
 import {tryCatch} from 'try-catch';
-import pullout from 'pullout';
+import {pullout} from 'pullout';
 import {serveOnce} from '../lib/serve-once.js';
 
-const __filename = fileURLToPath(import.meta.url);
+const __filename = import.meta.filename;
 
 test('serve-once: no middleware', (t) => {
     const [e] = tryCatch(serveOnce);
@@ -143,7 +142,10 @@ test('serve-once: fetch: type: json: array', async (t) => {
         type: 'json',
     });
     
-    t.deepEqual(body, [1, 2]);
+    const result = body;
+    const expected = [1, 2];
+    
+    t.deepEqual(result, expected);
     t.end();
 });
 
