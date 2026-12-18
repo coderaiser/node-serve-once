@@ -1,3 +1,12 @@
+2026.12.18, v4.0.2
+
+fix:
+- e730954 pending connections
+
+feature:
+- f221d51 serve-once: pullout v6.1.0
+- 1a64c79 serve-once: eslint-plugin-putout v32.0.1
+
 2026.06.22, v4.0.1
 
 fix:
