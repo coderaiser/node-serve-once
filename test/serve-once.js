@@ -223,3 +223,32 @@ test('serve-once: fetch: put: stream', async (t) => {
     t.equal(body, data);
     t.end();
 });
+
+test('serve-once: serve: close: connection is still open', async (t) => {
+    let onRequest;
+    
+    const requested = new Promise((resolve) => {
+        onRequest = resolve;
+    });
+    
+    const middleware = () => () => {
+        onRequest();
+    };
+    
+    const {serve} = serveOnce(middleware);
+    const {port, close} = await serve();
+    
+    const pending = fetch(`http://127.0.0.1:${port}/`).catch(() => 'closed');
+    
+    await requested;
+    
+    const result = await Promise.race([
+        close().then(() => 'closed'),
+        new Promise((resolve) => setTimeout(resolve, 1000, 'timeout')),
+    ]);
+    
+    await pending;
+    
+    t.equal(result, 'closed', 'should close server with open connections');
+    t.end();
+});
